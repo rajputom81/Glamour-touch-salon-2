@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-bg: #FAF9F6;
+  --gold-primary: #D4AF37;
+  --gold-light: #F3E5AB;
+  --gold-dark: #AA8239;
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --shadow-luxury: 0px 10px 40px rgba(28, 25, 23, 0.06);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-offwhite text-luxuryText font-poppins;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-playfair font-bold;
+  letter-spacing: -0.01em;
+}
+
+.font-playfair {
+  @apply font-bold;
+  letter-spacing: -0.01em;
+}
+
+/* Glass Morphism Utilities */
+.glassmorphism {
+  @apply bg-white/70 backdrop-blur-md border border-gold/10 shadow-luxury;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA8239 100%);
+  background-size: 200% 200%;
+}
+
+.text-gold-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA8239 100%);
+}
+
+/* Button & Card Effects */
+.luxury-button {
+  @apply bg-gold-gradient text-white rounded-premium font-bold uppercase tracking-widest transition-all duration-300 shadow-luxury relative overflow-hidden;
+}
+
+.luxury-button::after {
+  content: '';
+  @apply absolute inset-0 bg-white/20 -translate-x-full transition-transform duration-500;
+}
+
+.luxury-button:hover {
+  @apply scale-105 shadow-goldGlow border-gold/50;
+}
+
+.luxury-button:hover::after {
+  @apply translate-x-full;
+}
+
+.luxury-card {
+  @apply bg-white rounded-[24px] transition-all duration-500 border border-gold/5 hover:-translate-y-2 hover:shadow-luxury hover:border-gold/20 font-poppins;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes shine {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 200%;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(to right,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transform: rotate(30deg);
+  animation: shine 3s infinite;
+}
+
+/* Scroll Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Input Focus States */
+input:focus,
+textarea:focus,
+select:focus {
+  @apply outline-none ring-2 ring-gold/20 border-gold/30;
+}
+
+/* Hide default calendar icon on date inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  @apply opacity-0 absolute right-0 w-10 h-10 cursor-pointer;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-offwhite;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gold/30 rounded-full hover:bg-gold/50 transition-colors;
+}
+
+/* Text Selection */
+::selection {
+  @apply bg-gold/30 text-luxuryText;
+}
+
+/* Navbar Underline Animation */
+.nav-link-active::after {
+  content: '';
+  @apply absolute -bottom-1 left-0 w-full h-0.5 bg-gold-gradient scale-x-100 transition-transform duration-300 origin-left;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute -bottom-1 left-0 w-full h-0.5 bg-gold-gradient scale-x-0 transition-transform duration-300 origin-left;
+}
+
+.nav-link:hover::after {
+  @apply scale-x-100;
+}
