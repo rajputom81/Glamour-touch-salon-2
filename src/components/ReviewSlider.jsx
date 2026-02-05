@@ -84,39 +84,6 @@ const ReviewSlider = () => {
         );
     }
 
-    const MALE_AVATARS = [
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Brian",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Jocelyn",
-        "https://api.dicebear.com/9.x/micah/svg?seed=Kimberly",
-        "https://api.dicebear.com/9.x/fun-emoji/svg?seed=Caleb",
-        "https://api.dicebear.com/9.x/fun-emoji/svg?seed=Leah",
-        "https://api.dicebear.com/9.x/notionists/svg?seed=Kimberly",
-        "https://api.dicebear.com/9.x/toon-head/svg?seed=Jocelyn",
-        "https://api.dicebear.com/9.x/toon-head/svg?seed=Maria",
-        "https://api.dicebear.com/9.x/toon-head/svg?seed=Brooklynn"
-    ];
-
-    const FEMALE_AVATARS = [
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Oliver",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Maria",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Brooklynn",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Jack",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Kimberly",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Sarah",
-        "https://api.dicebear.com/9.x/adventurer/svg?seed=Avery",
-        "https://api.dicebear.com/9.x/notionists/svg?seed=Brian",
-        "https://api.dicebear.com/9.x/toon-head/svg?seed=Eliza"
-    ];
-
-    const getAvatarUrl = (review, allReviews) => {
-        const sameGenderReviews = allReviews
-            .filter(r => r.gender === review.gender)
-            .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-
-        const reviewIndex = sameGenderReviews.findIndex(r => r.id === review.id);
-        const avatars = review.gender === 'female' ? FEMALE_AVATARS : MALE_AVATARS;
-        return avatars[reviewIndex % avatars.length];
-    };
 
     return (
         <div className="relative max-w-7xl mx-auto px-4 py-20 overflow-visible">
@@ -151,12 +118,10 @@ const ReviewSlider = () => {
                         >
                             <div className="flex flex-col items-center">
                                 <div className="w-24 h-24 rounded-full overflow-hidden mb-8 border-4 border-white shadow-luxury relative p-1 bg-gold-gradient">
-                                    <div className="w-full h-full rounded-full overflow-hidden border-2 border-white bg-offwhite">
-                                        <img
-                                            src={getAvatarUrl(review, reviews)}
-                                            alt={review.name}
-                                            className="w-full h-full object-cover"
-                                        />
+                                    <div className="w-full h-full rounded-full overflow-hidden border-2 border-white bg-gold-gradient flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                                        <span className="text-black font-playfair font-bold text-4xl uppercase select-none">
+                                            {review.name?.charAt(0) || 'G'}
+                                        </span>
                                     </div>
                                 </div>
 

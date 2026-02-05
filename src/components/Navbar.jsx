@@ -35,11 +35,11 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-4 group">
-            <div className="w-12 h-12 bg-gold-gradient text-white flex items-center justify-center font-playfair font-bold text-2xl rounded-premium group-hover:scale-105 transition-all shadow-luxury">
+            <div className="w-12 h-12 bg-gold-gradient text-black flex items-center justify-center font-playfair font-bold text-2xl rounded-premium group-hover:scale-105 transition-all shadow-luxury">
               G
             </div>
             <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-playfair font-bold text-luxuryText tracking-tight leading-none group-hover:text-gold transition-colors">
+              <span className="text-xl md:text-2xl font-playfair font-bold text-black tracking-tight leading-none group-hover:text-gold transition-colors">
                 Glamour Touch
               </span>
               <span className="text-[10px] md:text-xs font-poppins font-medium text-gold-dark uppercase tracking-[0.3em] leading-tight">
@@ -63,7 +63,7 @@ const Navbar = () => {
 
             <Link
               to="/book-now"
-              className="luxury-button px-8 py-3.5"
+              className="luxury-button px-8 py-3.5 text-black"
             >
               Book Now
             </Link>
@@ -103,7 +103,10 @@ const Navbar = () => {
               <Link
                 to="/book-now"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full luxury-button py-4 text-center"
+                className="w-full luxury-button py-4 text-center text-black"
+                style={{
+                  color: "#0A0A09"
+                }}
               >
                 Book Now
               </Link>

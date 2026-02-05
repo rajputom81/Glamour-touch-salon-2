@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Scissors, Sparkles, Heart, Award, Sun, User, ArrowRight } from 'lucide-react';
 import GetInTouchSection from '@/components/GetInTouchSection';
-import image1 from '@/image/1.jpg';
-import image2 from '@/image/2.jpg';
-import image3 from '@/image/3.jpg';
-import image4 from '@/image/4.jpg';
-import image5 from '@/image/5.jpg';
-import image6 from '@/image/6.png';
+import image1 from '@/image/1.avif';
+import image2 from '@/image/2.avif';
+import image3 from '@/image/3.avif';
+import image4 from '@/image/4.avif';
+import image5 from '@/image/5.avif';
+import image6 from '@/image/6.avif';
 
 const ServicesPage = () => {
   const services = [
@@ -136,7 +136,7 @@ const ServicesPage = () => {
                   </div>
                   <div className="p-10 lg:p-20 flex flex-col justify-center bg-white/40 backdrop-blur-sm">
                     <div className="flex items-center gap-6 mb-10">
-                      <div className="w-16 h-16 bg-gold-gradient text-white rounded-premium flex items-center justify-center shadow-luxury transform group-hover:rotate-6 transition-transform duration-500">
+                      <div className="w-16 h-16 bg-gold-gradient text-black rounded-premium flex items-center justify-center shadow-luxury transform group-hover:rotate-6 transition-transform duration-500">
                         <service.icon size={28} />
                       </div>
                       <h2 className="text-3xl md:text-4xl font-playfair font-bold text-luxuryText tracking-tight">{service.name}</h2>
@@ -157,7 +157,7 @@ const ServicesPage = () => {
                     <div>
                       <Link
                         to="/book-now"
-                        className="luxury-button inline-flex items-center px-10 py-5 text-sm"
+                        className="luxury-button inline-flex items-center px-10 py-5 text-sm text-black"
                       >
                         Reserve Category <ArrowRight size={18} className="ml-2 group-hover:translate-x-2 transition-transform" />
                       </Link>
@@ -180,7 +180,7 @@ const ServicesPage = () => {
               <p className="text-xl text-luxuryTextSecondary mb-12 font-poppins font-light italic max-w-2xl mx-auto leading-relaxed">Join Glamour Touch Salon & Academy today and experience beauty redefined through master artistry.</p>
               <Link
                 to="/book-now"
-                className="luxury-button px-16 py-6 text-lg"
+                className="luxury-button px-16 py-6 text-lg text-black"
               >
                 Reserve Your Appointment
               </Link>

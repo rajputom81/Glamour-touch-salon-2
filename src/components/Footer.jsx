@@ -14,8 +14,8 @@ const Footer = () => {
             </Link>
             <p className="text-sm leading-relaxed font-poppins font-light text-[#777777]">Redefining beauty standards through master artistry and premium luxury experiences. Join us on a journey of elegance.</p>
             <div className="flex gap-5">
-              {[Facebook, Instagram, Twitter].map((Icon, i) => (
-                <a key={i} href="#" className="w-11 h-11 rounded-premium bg-gold/5 flex items-center justify-center text-gold-dark hover:bg-gold-gradient hover:text-white transition-all duration-300 shadow-luxury border border-gold/10">
+              {[Instagram].map((Icon, i) => (
+                <a key={i} href="https://www.instagram.com/hairxchris25?igsh=NXVkeXRvb2Jjb2hj" className="w-11 h-11 rounded-premium bg-gold/5 flex items-center justify-center text-gold-dark hover:bg-gold-gradient hover:text-black transition-all duration-300 shadow-luxury border border-gold/10">
                   <Icon size={20} />
                 </a>
               ))}
@@ -81,8 +81,8 @@ const Footer = () => {
         <div className="border-t border-gold/10 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-[#555555] font-poppins uppercase tracking-[0.2em]">
           <p>&copy; {new Date().getFullYear()} Glamour Touch Salon & Academy. <span className="text-white/20">Handcrafted Excellence.</span></p>
           <div className="flex gap-8 font-bold">
-            <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-gold transition-colors">Terms of Service</a>
+            {/* <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-gold transition-colors">Terms of Service</a> */}
           </div>
         </div>
       </div>

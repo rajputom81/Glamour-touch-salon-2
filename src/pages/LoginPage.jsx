@@ -20,7 +20,7 @@ const LoginPage = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.username || !formData.password) {
@@ -32,7 +32,7 @@ const LoginPage = () => {
       return;
     }
 
-    const success = login(formData.username, formData.password);
+    const success = await login(formData.username, formData.password);
 
     if (success) {
       toast({
@@ -52,13 +52,19 @@ const LoginPage = () => {
   return (
     <>
       <Helmet>
-        <title>Admin Login - Parekhs Unisex Salon</title>
-        <meta name="description" content="Admin login portal for Parekhs Unisex Salon management system." />
+        <title>Admin Login - Glamour Touch Salon & Academy</title>
+        <meta name="description" content="Admin login portal for Glamour Touch Salon & Academy management system." />
       </Helmet>
-      <div className="min-h-screen flex items-center justify-center px-4 bg-black relative overflow-hidden">
+      <div className="min-h-screen flex items-center justify-center px-4 bg-offwhite relative overflow-hidden">
         {/* Abstract Background Elements */}
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-white/5 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-white/5 rounded-full blur-[100px]"></div>
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-10"
+          style={{
+            backgroundImage: 'url(https://media.istockphoto.com/id/1856117770/photo/modern-beauty-salon.jpg?s=612x612&w=0&k=20&c=dVZtsePk2pgbqDXwVkMm-yIw5imnZ2rnkAruR7zf8EA=)',
+          }}
+        ></div>
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-gold/5 rounded-full blur-[100px]"></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-gold/5 rounded-full blur-[100px]"></div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -68,50 +74,55 @@ const LoginPage = () => {
         >
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors group"
+            className="inline-flex items-center gap-2 text-luxuryTextSecondary hover:text-gold-dark mb-8 transition-colors group px-4 py-2"
           >
             <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Home
+            <span className="font-poppins font-medium uppercase tracking-widest text-xs">Back to Home</span>
           </Link>
 
-          <div className="bg-white/5 backdrop-blur-xl rounded-[14px] p-8 md:p-10 border border-white/10 shadow-2xl">
-            <div className="text-center mb-8">
-              <h1 className="text-2xl font-bold text-white tracking-widest uppercase mb-2">Parekhs Unisex Salon</h1>
-              <p className="text-gray-400 text-sm">Admin Access Portal</p>
+          <div className="glassmorphism rounded-luxury p-8 md:p-12 border border-gold/10 shadow-luxury">
+            <div className="text-center mb-10">
+              <div className="w-16 h-16 bg-gold-gradient text-black flex items-center justify-center font-playfair font-bold text-3xl rounded-premium mx-auto mb-6 shadow-luxury">
+                G
+              </div>
+              <h1 className="text-2xl font-playfair font-bold text-luxuryText tracking-tight mb-2 uppercase">Glamour Touch</h1>
+              <span className="text-[10px] font-poppins font-bold text-gold-dark uppercase tracking-[0.4em]">
+                Admin Portal
+              </span>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Username</label>
+                <label className="text-[10px] font-bold text-luxuryTextSecondary uppercase tracking-[0.2em] ml-1">Username</label>
                 <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gold-dark/50" size={18} />
                   <input
                     type="text"
                     name="username"
                     value={formData.username}
                     onChange={handleChange}
                     placeholder="Enter username"
-                    className="w-full pl-12 pr-4 py-4 bg-black/40 border border-white/10 rounded-[14px] text-white placeholder-gray-600 focus:outline-none focus:border-white/50 transition-colors"
+                    className="w-full pl-12 pr-4 py-4 bg-white/50 border border-gold/10 rounded-premium text-luxuryText placeholder-luxuryTextSecondary/30 focus:outline-none focus:border-gold/50 transition-all font-poppins"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Password</label>
+                <label className="text-[10px] font-bold text-luxuryTextSecondary uppercase tracking-[0.2em] ml-1">Password</label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gold-dark/50" size={18} />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="Enter password"
-                    className="w-full pl-12 pr-12 py-4 bg-black/40 border border-white/10 rounded-[14px] text-white placeholder-gray-600 focus:outline-none focus:border-white/50 transition-colors"
+                    className="w-full pl-12 pr-12 py-4 bg-white/50 border border-gold/10 rounded-premium text-luxuryText placeholder-luxuryTextSecondary/30 focus:outline-none focus:border-gold/50 transition-all font-poppins"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gold-dark/50 hover:text-gold-dark transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -120,9 +131,9 @@ const LoginPage = () => {
 
               <button
                 type="submit"
-                className="w-full py-4 bg-white text-black font-bold uppercase tracking-wider rounded-[14px] hover:bg-gray-200 transition-all duration-300 shadow-lg hover:shadow-white/10 hover:scale-[1.02] mt-4"
+                className="luxury-button w-full py-5 text-sm mt-4"
               >
-                Login
+                Enter Portal
               </button>
             </form>
           </div>

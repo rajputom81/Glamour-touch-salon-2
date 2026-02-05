@@ -18,6 +18,7 @@ const BookNowPage = () => {
     name: '',
     phone: '',
     email: '',
+    categoryId: '',
     serviceId: '',
     date: '',
     time: '',
@@ -25,7 +26,8 @@ const BookNowPage = () => {
     message: ''
   });
 
-  const selectedService = SERVICES.find(s => s.id === formData.serviceId);
+  const selectedCategory = SERVICES.find(s => s.id === formData.categoryId);
+  const selectedService = selectedCategory?.subServices.find(s => s.id === formData.serviceId);
 
   // Generate date constraints
   const today = new Date();
@@ -86,6 +88,10 @@ const BookNowPage = () => {
     }
   };
 
+  const handleCategorySelect = (id) => {
+    setFormData(prev => ({ ...prev, categoryId: id, serviceId: '', time: '' }));
+  };
+
   const handleServiceSelect = (id) => {
     setFormData(prev => ({ ...prev, serviceId: id, time: '' }));
     setStep(2);
@@ -118,6 +124,7 @@ const BookNowPage = () => {
           name: formData.name,
           phone: formData.phone,
           email: formData.email,
+          category: selectedCategory?.name,
           service: selectedService?.name,
           artist: formData.artist,
           date: formData.date,
@@ -200,26 +207,59 @@ const BookNowPage = () => {
                     exit={{ opacity: 0, x: -20 }}
                     className="grid grid-cols-1 md:grid-cols-2 gap-8"
                   >
-                    {SERVICES.map((s, idx) => (
-                      <motion.button
-                        key={s.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.1 }}
-                        onClick={() => handleServiceSelect(s.id)}
-                        className={`p-10 rounded-premium border text-left transition-all duration-500 group relative overflow-hidden ${formData.serviceId === s.id ? 'bg-gold-gradient border-transparent text-white shadow-luxury ring-2 ring-gold/10' : 'bg-white/50 border-gold/10 hover:border-gold/30 hover:bg-white hover:shadow-luxury'}`}
-                      >
-                        <div className="relative z-10">
-                          <h3 className={`text-2xl font-playfair font-bold mb-3 ${formData.serviceId === s.id ? 'text-white' : 'text-luxuryText'}`}>{s.name}</h3>
-                          <p className={`text-sm mb-6 leading-relaxed font-poppins font-light ${formData.serviceId === s.id ? 'text-white/80' : 'text-luxuryTextSecondary'}`}>{s.description}</p>
-                          <div className={`flex items-center gap-3 py-2 px-4 rounded-full inline-flex border ${formData.serviceId === s.id ? 'bg-white/10 border-white/20' : 'bg-gold/5 border-gold/10'}`}>
-                            <Clock size={14} className={formData.serviceId === s.id ? 'text-white/80' : 'text-gold-dark'} />
-                            <span className={`text-[10px] font-poppins font-bold uppercase tracking-[0.2em] ${formData.serviceId === s.id ? 'text-white/80' : 'text-gold-dark'}`}>{s.duration} MINS</span>
+                    {!formData.categoryId ? (
+                      SERVICES.map((category, idx) => (
+                        <motion.button
+                          key={category.id}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: idx * 0.1 }}
+                          onClick={() => handleCategorySelect(category.id)}
+                          className="p-0 rounded-premium border text-left transition-all duration-500 group relative overflow-hidden bg-white/50 border-gold/10 hover:border-gold/30 hover:bg-white hover:shadow-luxury"
+                        >
+                          <div className="h-48 overflow-hidden relative">
+                            <img src={category.image} alt={category.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <div className="absolute bottom-6 left-6">
+                              <h3 className="text-2xl font-playfair font-bold text-white tracking-tight">{category.name}</h3>
+                              <span className="text-gold-soft text-[10px] font-bold uppercase tracking-[0.2em]">{category.subServices.length} Services</span>
+                            </div>
+                          </div>
+                        </motion.button>
+                      ))
+                    ) : (
+                      <div className="col-span-1 md:col-span-2 space-y-8">
+                        <div className="flex items-center justify-between border-b border-gold/10 pb-6">
+                          <div>
+                            <button onClick={() => setFormData(prev => ({ ...prev, categoryId: '' }))} className="text-gold-dark text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 mb-2 hover:translate-x-[-4px] transition-transform">
+                              <ChevronLeft size={14} /> Back to Categories
+                            </button>
+                            <h3 className="text-3xl font-playfair font-bold text-luxuryText">{selectedCategory?.name}</h3>
                           </div>
                         </div>
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
-                      </motion.button>
-                    ))}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {selectedCategory?.subServices.map((service, idx) => (
+                            <motion.button
+                              key={service.id}
+                              initial={{ opacity: 0, x: 20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: idx * 0.05 }}
+                              onClick={() => handleServiceSelect(service.id)}
+                              className={`p-8 rounded-premium border text-left transition-all duration-300 group relative overflow-hidden ${formData.serviceId === service.id ? 'bg-gold-gradient border-transparent text-white shadow-luxury' : 'bg-white border-gold/10 hover:border-gold/30 hover:shadow-md'}`}
+                            >
+                              <div className="flex justify-between items-start mb-4">
+                                <h4 className={`text-xl font-playfair font-bold ${formData.serviceId === service.id ? 'text-white' : 'text-luxuryText'}`}>{service.name}</h4>
+                                <span className={`font-poppins font-bold ${formData.serviceId === service.id ? 'text-white' : 'text-gold-dark'}`}>{service.price}</span>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                <Clock size={14} className={formData.serviceId === service.id ? 'text-white/70' : 'text-gold-dark/60'} />
+                                <span className={`text-[10px] uppercase tracking-widest font-bold ${formData.serviceId === service.id ? 'text-white/70' : 'text-luxuryTextSecondary/60'}`}>{service.duration} MINS</span>
+                              </div>
+                            </motion.button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </motion.div>
                 )}
 
@@ -389,22 +429,26 @@ const BookNowPage = () => {
                     <div className="p-10 bg-luxuryText text-white rounded-premium shadow-luxury relative overflow-hidden group">
                       <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full -mr-32 -mt-32 blur-3xl group-hover:bg-gold/20 transition-all duration-700"></div>
                       <h4 className="text-gold font-bold uppercase tracking-[0.4em] text-[10px] mb-8 relative z-10">Reservation Summary</h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-4 gap-10 relative z-10">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-10 relative z-10 text-center sm:text-left">
+                        <div className="space-y-2">
+                          <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Category</p>
+                          <p className="text-xl font-playfair font-bold text-white uppercase tracking-tight">{selectedCategory?.name}</p>
+                        </div>
                         <div className="space-y-2">
                           <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Service</p>
-                          <p className="text-xl font-playfair font-bold text-white uppercase tracking-tight">{selectedService?.name}</p>
+                          <p className="text-xl font-playfair font-bold text-gold uppercase tracking-tight">{selectedService?.name}</p>
                         </div>
                         <div className="space-y-2">
-                          <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Date</p>
-                          <p className="text-xl font-playfair font-bold text-white">{new Date(formData.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+                          <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Investment</p>
+                          <p className="text-xl font-playfair font-bold text-white">{selectedService?.price}</p>
                         </div>
                         <div className="space-y-2">
-                          <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Time</p>
-                          <p className="text-xl font-playfair font-bold text-white">{formData.time}</p>
+                          <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Date & Time</p>
+                          <p className="text-xl font-playfair font-bold text-white">{new Date(formData.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} @ {formData.time}</p>
                         </div>
                         <div className="space-y-2">
                           <p className="text-white/40 uppercase text-[9px] font-poppins font-bold tracking-widest">Artist</p>
-                          <p className="text-xl font-playfair font-bold text-gold italic">{formData.artist || 'Any Artist'}</p>
+                          <p className="text-xl font-playfair font-bold text-white italic">{formData.artist || 'Any Artist'}</p>
                         </div>
                       </div>
                     </div>

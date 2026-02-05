@@ -83,7 +83,7 @@ const ReviewForm = () => {
                                     type="button"
                                     onClick={() => setFormData({ ...formData, gender: g })}
                                     className={`flex-1 py-5 rounded-premium border transition-all capitalize font-poppins font-bold tracking-[0.2em] text-[10px] ${formData.gender === g
-                                        ? 'bg-gold-gradient text-white border-transparent shadow-luxury'
+                                        ? 'bg-gold-gradient text-black border-transparent shadow-luxury'
                                         : 'bg-white/50 text-luxuryTextSecondary border-gold/10 hover:border-gold/30'
                                         }`}
                                 >
@@ -153,7 +153,7 @@ const ReviewForm = () => {
                     whileTap={{ scale: 0.98 }}
                     disabled={isSubmitting}
                     type="submit"
-                    className="luxury-button w-full py-6 text-lg flex items-center justify-center gap-3"
+                    className="luxury-button w-full py-6 text-lg flex items-center justify-center gap-3 text-black"
                 >
                     {isSubmitting ? (
                         <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />

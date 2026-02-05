@@ -52,7 +52,7 @@ h4 {
 
 /* Button & Card Effects */
 .luxury-button {
-  @apply bg-gold-gradient text-white rounded-premium font-bold uppercase tracking-widest transition-all duration-300 shadow-luxury relative overflow-hidden;
+  @apply bg-gold-gradient text-black rounded-premium font-bold uppercase tracking-widest transition-all duration-300 shadow-luxury relative overflow-hidden;
 }
 
 .luxury-button::after {

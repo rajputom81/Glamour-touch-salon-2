@@ -15,6 +15,8 @@ import AdminAppointments from '@/pages/admin/AdminAppointments';
 import AdminQueries from '@/pages/admin/AdminQueries';
 import AdminUsers from '@/pages/admin/AdminUsers';
 
+import { Toaster } from '@/components/ui/toaster';
+
 function App() {
   return (
     <AuthProvider>
@@ -51,6 +53,7 @@ function App() {
           {/* Catch all */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <Toaster />
       </Router>
     </AuthProvider>
   );

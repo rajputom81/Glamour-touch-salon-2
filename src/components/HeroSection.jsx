@@ -8,7 +8,7 @@ const HeroSection = () => {
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
         style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=2000)',
+          backgroundImage: 'url(https://media.istockphoto.com/id/1856117770/photo/modern-beauty-salon.jpg?s=612x612&w=0&k=20&c=dVZtsePk2pgbqDXwVkMm-yIw5imnZ2rnkAruR7zf8EA=)',
         }}
       >
         <div className="absolute inset-0 bg-offwhite/40 backdrop-blur-[1px]"></div>

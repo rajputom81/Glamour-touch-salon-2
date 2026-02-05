@@ -155,7 +155,7 @@ const GetInTouchSection = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="luxury-button w-full py-5 text-lg"
+                  className="luxury-button w-full py-5 text-lg text-black"
                 >
                   {isSubmitting ? 'SENDING...' : 'SEND ENQUIRY'}
                 </button>
@@ -173,7 +173,7 @@ const GetInTouchSection = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <a href="https://wa.me/917359995535" target="_blank" rel="noopener noreferrer" className="group h-full">
                 <div className="luxury-card p-8 h-full flex flex-col items-center text-center gap-6 group-hover:border-gold/40">
-                  <div className="w-16 h-16 bg-gold-soft rounded-2xl flex items-center justify-center text-gold-dark group-hover:bg-gold-gradient group-hover:text-white transition-all duration-500 shadow-luxury">
+                  <div className="w-16 h-16 bg-gold-soft rounded-2xl flex items-center justify-center text-gold-dark group-hover:bg-gold-gradient group-hover:text-black transition-all duration-500 shadow-luxury">
                     <MessageCircle size={28} />
                   </div>
                   <div>
@@ -185,7 +185,7 @@ const GetInTouchSection = () => {
 
               <a href="tel:+917359995535" className="group h-full">
                 <div className="luxury-card p-8 h-full flex flex-col items-center text-center gap-6 group-hover:border-gold/40">
-                  <div className="w-16 h-16 bg-gold-soft rounded-2xl flex items-center justify-center text-gold-dark group-hover:bg-gold-gradient group-hover:text-white transition-all duration-500 shadow-luxury">
+                  <div className="w-16 h-16 bg-gold-soft rounded-2xl flex items-center justify-center text-gold-dark group-hover:bg-gold-gradient group-hover:text-black transition-all duration-500 shadow-luxury">
                     <Phone size={28} />
                   </div>
                   <div>

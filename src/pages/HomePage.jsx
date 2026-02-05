@@ -22,7 +22,7 @@ const HomePage = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-          style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2000)' }}
+          style={{ backgroundImage: 'url(https://media.istockphoto.com/id/1856117770/photo/modern-beauty-salon.jpg?s=612x612&w=0&k=20&c=dVZtsePk2pgbqDXwVkMm-yIw5imnZ2rnkAruR7zf8EA=)' }}
         >
           <div className="absolute inset-0 bg-offwhite/40 backdrop-blur-[1px]"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-offwhite via-transparent to-offwhite/60"></div>
@@ -64,7 +64,7 @@ const HomePage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 1 }}
-            className="flex flex-col sm:flex-row gap-6 md:gap-10 justify-center"
+            className="flex flex-col sm:flex-row gap-6 md:gap-10 items-center justify-center relative"
           >
             <Link
               to="/book-now"
@@ -72,6 +72,10 @@ const HomePage = () => {
             >
               Reserve Experience
             </Link>
+
+            {/* Vertical Divider */}
+            <div className="hidden md:block w-px h-12 bg-gradient-to-b from-transparent via-gold/50 to-transparent"></div>
+
             <Link
               to="/services"
               className="px-14 py-6 bg-white/30 backdrop-blur-md border border-gold/30 text-gold-dark text-lg font-poppins font-bold uppercase tracking-widest rounded-premium hover:bg-gold-gradient hover:text-white hover:border-transparent transition-all duration-500 shadow-luxury"
@@ -81,14 +85,7 @@ const HomePage = () => {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
-        >
-          <div className="w-px h-20 bg-gradient-to-b from-gold to-transparent"></div>
-        </motion.div>
+
       </section>
 
       {/* Why Choose Us */}
