@@ -198,7 +198,7 @@ const AdminQueries = () => {
               </button>
             </div>
 
-            <div className="p-8 space-y-8">
+            <div className="p-8 space-y-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
               <div>
                 <label className="text-[9px] font-black text-gold-dark uppercase tracking-[0.3em] block mb-2">Exquisite Name</label>
                 <p className="text-luxuryText font-playfair font-black text-2xl tracking-tight italic">{selectedQuery.name}</p>

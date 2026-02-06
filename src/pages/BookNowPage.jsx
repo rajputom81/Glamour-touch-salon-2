@@ -335,17 +335,23 @@ const BookNowPage = () => {
                       </div>
                     </div>
 
-                    <div className="flex justify-between pt-10 border-t border-gold/10">
-                      <button onClick={prevStep} className="flex items-center gap-3 text-gold-dark hover:text-gold transition-colors uppercase text-[10px] font-bold tracking-[0.3em] group">
+                    <div className="flex flex-col-reverse sm:flex-row items-center sm:justify-between gap-8 pt-10 border-t border-gold/10">
+                      <button onClick={prevStep} className="flex items-center gap-3 text-gold-dark hover:text-gold transition-colors uppercase text-[10px] font-bold tracking-[0.3em] group w-full sm:w-auto justify-center">
                         <ChevronLeft size={18} className="group-hover:-translate-x-1 transition-transform" /> Back to Selection
                       </button>
                       <button
                         onClick={nextStep}
                         disabled={!formData.date || !formData.time || isClosedDay(formData.date)}
-                        className="luxury-button px-10 py-5 text-xs disabled:opacity-30 disabled:scale-100 flex items-center justify-center group"
+                        className="luxury-button group w-full sm:w-auto !inline-flex !flex-row items-center justify-center gap-3 px-10 py-5 text-xs whitespace-nowrap disabled:opacity-30 disabled:scale-100"
                       >
-                        Proceed to Details <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                        <span className="leading-none">Proceed to Details</span>
+
+                        <ChevronRight
+                          size={18}
+                          className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
+                        />
                       </button>
+
                     </div>
                   </motion.div>
                 )}
@@ -453,27 +459,32 @@ const BookNowPage = () => {
                       </div>
                     </div>
 
-                    <div className="flex justify-between pt-10 border-t border-gold/10">
-                      <button onClick={prevStep} className="flex items-center gap-3 text-gold-dark hover:text-gold transition-colors uppercase text-[10px] font-bold tracking-[0.3em] group justify-center">
+                    <div className="flex flex-col-reverse sm:flex-row items-center sm:justify-between gap-8 pt-10 border-t border-gold/10">
+                      <button onClick={prevStep} className="flex items-center gap-3 text-gold-dark hover:text-gold transition-colors uppercase text-[10px] font-bold tracking-[0.3em] group w-full sm:w-auto justify-center">
                         <ChevronLeft size={18} className="group-hover:-translate-x-1 transition-transform" /> Back to Schedule
                       </button>
                       <button
                         onClick={handleSubmit}
                         disabled={isSubmitting || !formData.name || !formData.phone || !formData.email}
-                        className="luxury-button px-14 py-6 text-sm disabled:opacity-30 flex items-center gap-4 justify-center"
+                        className="luxury-button group w-full sm:w-auto !inline-flex !flex-row items-center justify-center gap-3 px-14 py-6 text-sm whitespace-nowrap disabled:opacity-30"
                       >
                         {isSubmitting ? (
                           <>
-                            <Loader2 className="animate-spin" size={20} />
-                            Securing Appointment...
+                            <Loader2 className="animate-spin shrink-0" size={20} />
+                            <span className="leading-none">Securing Appointment...</span>
                           </>
                         ) : (
                           <>
-                            Confirm Reservation
-                            <CheckCircle2 size={20} />
+                            <span className="leading-none">Confirm Reservation</span>
+
+                            <CheckCircle2
+                              size={20}
+                              className="shrink-0 transition-transform duration-300 group-hover:scale-110"
+                            />
                           </>
                         )}
                       </button>
+
                     </div>
                   </motion.div>
                 )}

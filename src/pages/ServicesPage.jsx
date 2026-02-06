@@ -136,8 +136,8 @@ const ServicesPage = () => {
                   </div>
                   <div className="p-10 lg:p-20 flex flex-col justify-center bg-white/40 backdrop-blur-sm">
                     <div className="flex items-center gap-6 mb-10">
-                      <div className="w-16 h-16 bg-gold-gradient text-black rounded-premium flex items-center justify-center shadow-luxury transform group-hover:rotate-6 transition-transform duration-500">
-                        <service.icon size={28} />
+                      <div className="w-16 h-16 shrink-0 aspect-square bg-gold-gradient text-black rounded-premium flex items-center justify-center shadow-luxury transform group-hover:rotate-6 transition-transform duration-500">
+                        <service.icon size={28} className="shrink-0" />
                       </div>
                       <h2 className="text-3xl md:text-4xl font-playfair font-bold text-luxuryText tracking-tight">{service.name}</h2>
                     </div>
@@ -157,10 +157,17 @@ const ServicesPage = () => {
                     <div>
                       <Link
                         to="/book-now"
-                        className="luxury-button inline-flex items-center px-10 py-5 text-sm text-black"
+                        className="luxury-button group !inline-flex !flex-row items-center justify-center gap-3 px-10 py-5 text-sm text-black whitespace-nowrap"
                       >
-                        Reserve Category <ArrowRight size={18} className="ml-2 group-hover:translate-x-2 transition-transform" />
+                        <span className="leading-none">Reserve Category</span>
+
+                        <ArrowRight
+                          size={18}
+                          className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
+                        />
                       </Link>
+
+
                     </div>
                   </div>
                 </div>
@@ -174,13 +181,13 @@ const ServicesPage = () => {
           <div className="absolute inset-0 bg-gold/[0.03]"></div>
           <div className="max-w-5xl mx-auto text-center luxury-card p-16 md:p-24 relative z-10 overflow-hidden">
             <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full -mr-48 -mt-48 blur-3xl"></div>
-            <div className="relative z-10">
+            <div className="relative z-10 flex flex-col items-center">
               <span className="text-gold-dark font-poppins font-bold uppercase tracking-[0.4em] text-[10px] mb-6 block">The Transformation Awaits</span>
               <h2 className="text-4xl md:text-6xl font-playfair font-bold mb-8 tracking-tight text-luxuryText">Ready for Absolute <span className="text-gold-gradient italic">Excellence?</span></h2>
               <p className="text-xl text-luxuryTextSecondary mb-12 font-poppins font-light italic max-w-2xl mx-auto leading-relaxed">Join Glamour Touch Salon & Academy today and experience beauty redefined through master artistry.</p>
               <Link
                 to="/book-now"
-                className="luxury-button px-16 py-6 text-lg text-black"
+                className="luxury-button inline-flex items-center justify-center px-16 py-6 text-lg text-black"
               >
                 Reserve Your Appointment
               </Link>

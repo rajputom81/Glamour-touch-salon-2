@@ -37,7 +37,7 @@ export const SERVICES = [
             { id: 'st_simple', name: 'Simple blow dry', duration: 30, price: '₹300*' },
             { id: 'st_styled', name: 'Styled blow out', duration: 45, price: '₹500*' },
             { id: 'st_ironing', name: 'Ironing / curls', duration: 60, price: '₹1200*' },
-            { id: 'st_volume', name: 'Rollers volume blowout', duration: 60, price: '₹1500*' }
+            { id: 'st_volume', name: 'Rollers volume blowout', duration: 60, price: '₹500*' }
         ]
     },
     {
@@ -45,7 +45,7 @@ export const SERVICES = [
         name: 'Hair Color',
         image: image4,
         subServices: [
-            { id: 'co_touchup', name: 'Touch up', duration: 90, price: '₹1700' },
+            { id: 'co_touchup', name: 'Touch up', duration: 90, price: '₹1200' },
             { id: 'co_global', name: 'Global hair color', duration: 150, price: '₹3500' },
             { id: 'co_correction', name: 'Global color correction', duration: 180, price: '₹3999*' },
             { id: 'co_removal', name: 'Global hair color removal', duration: 120, price: '₹1500' },
@@ -62,7 +62,7 @@ export const SERVICES = [
             { id: 'hi_global', name: 'Highlights with global color', duration: 240, price: '₹7999*' },
             { id: 'hi_balayage', name: 'Balayage', duration: 210, price: '₹7999*' },
             { id: 'hi_3d', name: '3D highlights', duration: 210, price: '₹7999*' },
-            { id: 'hi_ash', name: 'Ash highlights / balayage', duration: 240, price: '₹8999*' }
+            { id: 'hi_ash', name: 'Ash highlights / balayage', duration: 240, price: '₹9999*' }
         ]
     },
     {

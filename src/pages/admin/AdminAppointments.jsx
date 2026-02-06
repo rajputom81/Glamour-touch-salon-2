@@ -501,7 +501,7 @@ const AdminAppointments = () => {
                                 onClick={() => { setSelectedAppointment(appointment); setActiveMenu(null); }}
                                 className="w-full flex items-center gap-3 px-4 py-4 text-left text-[10px] text-luxuryText font-bold uppercase tracking-widest hover:bg-gold/5 hover:text-gold-dark rounded-[14px] transition-all"
                               >
-                                <Eye size={14} className="text-gold-soft" /> Full Profile
+                                <Eye size={14} className="text-black" /> Full Profile
                               </button>
 
                               <div className="h-[1px] bg-white/5 my-1"></div>
@@ -592,7 +592,7 @@ const AdminAppointments = () => {
                 <h2 className="text-2xl font-playfair font-black text-luxuryText tracking-tight">Client Focus</h2>
                 <button
                   onClick={() => setSelectedAppointment(null)}
-                  className="p-3 text-gold-soft hover:text-gold-dark transition-colors bg-white rounded-full shadow-sm"
+                  className="p-3 text-black hover:text-luxuryTextSecondary transition-colors bg-white rounded-full shadow-sm"
                 >
                   <XCircle size={24} />
                 </button>

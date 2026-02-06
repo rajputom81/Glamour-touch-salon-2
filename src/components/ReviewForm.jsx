@@ -153,17 +153,25 @@ const ReviewForm = () => {
                     whileTap={{ scale: 0.98 }}
                     disabled={isSubmitting}
                     type="submit"
-                    className="luxury-button w-full py-6 text-lg flex items-center justify-center gap-3 text-black"
+                    className="luxury-button group w-full !inline-flex !flex-row items-center justify-center gap-3 py-6 text-lg text-black whitespace-nowrap"
                 >
                     {isSubmitting ? (
-                        <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <>
+                            <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" />
+                            <span className="leading-none">Submitting...</span>
+                        </>
                     ) : (
                         <>
-                            Share Your Story
-                            <Send size={20} />
+                            <span className="leading-none">Share Your Story</span>
+
+                            <Send
+                                size={20}
+                                className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                            />
                         </>
                     )}
                 </motion.button>
+
             </form>
         </div>
     );
