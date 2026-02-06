@@ -178,7 +178,7 @@ const GetInTouchSection = () => {
                   </div>
                   <div>
                     <h5 className="text-luxuryText font-playfair font-bold text-xl mb-2">WhatsApp</h5>
-                    <p className="text-gold-dark font-poppins font-bold tracking-widest text-lg">+91 73599 95535</p>
+                    <p className="text-southeast-red font-poppins font-bold tracking-[0.1em] text-lg">+91 73599 95535</p>
                   </div>
                 </div>
               </a>
@@ -190,7 +190,7 @@ const GetInTouchSection = () => {
                   </div>
                   <div>
                     <h5 className="text-luxuryText font-playfair font-bold text-xl mb-2">Phone</h5>
-                    <p className="text-gold-dark font-poppins font-bold tracking-widest text-lg">+91 73599 95535</p>
+                    <p className="text-southeast-red font-poppins font-bold tracking-[0.1em] text-lg">+91 73599 95535</p>
                   </div>
                 </div>
               </a>
@@ -203,7 +203,7 @@ const GetInTouchSection = () => {
                 </div>
                 <div>
                   <h5 className="text-luxuryText font-playfair font-bold text-xl mb-2">Visit Us</h5>
-                  <p className="text-luxuryTextSecondary font-poppins font-light leading-relaxed">
+                  <p className="text-luxury-orange font-poppins font-semibold leading-relaxed">
                     Glamour Touch Salon,<br /> Shop no-17, opp. pushpa mahadev, ,<br />
                     New Maninagar
                   </p>

@@ -129,7 +129,7 @@ const ReviewSlider = () => {
                                     {review.service}
                                 </span>
 
-                                <h4 className="text-2xl font-playfair font-bold text-luxuryText mb-1 tracking-tight">{review.name}</h4>
+                                <h4 className="text-2xl font-playfair font-bold text-elegant-blue mb-1 tracking-tight">{review.name}</h4>
                                 <p className="text-luxuryTextSecondary/50 text-[10px] mb-6 font-poppins uppercase tracking-widest leading-none">
                                     {new Date(review.created_at).toLocaleDateString(undefined, {
                                         month: 'short',

@@ -53,7 +53,7 @@ const Footer = () => {
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-[10px] uppercase tracking-widest text-[#555555]">Call Us</span>
-                  <a href="tel:+917359995535" className="text-white hover:text-gold transition-colors font-bold text-lg tracking-wider">+91 73599 95535</a>
+                  <a href="tel:+917359995535" className="text-southeast-red hover:text-gold transition-colors font-bold text-lg tracking-[0.1em]">+91 73599 95535</a>
                 </div>
               </li>
               <li className="flex gap-4 items-start">

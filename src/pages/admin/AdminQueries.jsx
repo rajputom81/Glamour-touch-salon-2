@@ -115,7 +115,7 @@ const AdminQueries = () => {
             <div className="absolute top-0 right-0 w-32 h-32 bg-gold-gradient opacity-[0.01] rounded-bl-full group-hover:opacity-[0.03]"></div>
             <div className="flex justify-between items-start mb-8 relative z-10">
               <div>
-                <h3 className="text-2xl font-playfair font-black text-luxuryText tracking-tight italic leading-tight">{query.name}</h3>
+                <h3 className="text-2xl font-playfair font-black text-elegant-blue tracking-tight italic leading-tight">{query.name}</h3>
                 <span className="text-[10px] font-black text-gold-dark uppercase tracking-[0.25em] bg-gold/[0.03] px-3 py-1 rounded-full border border-gold/10">{query.service}</span>
               </div>
               <div className="flex gap-3">
@@ -136,10 +136,10 @@ const AdminQueries = () => {
 
             <div className="space-y-6 mb-10 flex-1 relative z-10">
               <div className="flex items-center gap-4 text-sm text-luxuryTextSecondary font-bold group-hover:text-luxuryText transition-colors">
-                <div className="w-10 h-10 rounded-[14px] bg-gold/[0.05] flex items-center justify-center text-gold-dark">
+                <div className="w-10 h-10 rounded-[14px] bg-gold/[0.05] flex items-center justify-center text-southeast-red">
                   <Phone size={16} />
                 </div>
-                <span>{query.phone}</span>
+                <span className="text-southeast-red font-bold tracking-[0.05em]">{query.phone}</span>
               </div>
               {query.email && (
                 <div className="flex items-center gap-4 text-sm text-luxuryTextSecondary font-bold group-hover:text-luxuryText transition-colors">
@@ -201,12 +201,12 @@ const AdminQueries = () => {
             <div className="p-8 space-y-8 max-h-[70vh] overflow-y-auto custom-scrollbar">
               <div>
                 <label className="text-[9px] font-black text-gold-dark uppercase tracking-[0.3em] block mb-2">Exquisite Name</label>
-                <p className="text-luxuryText font-playfair font-black text-2xl tracking-tight italic">{selectedQuery.name}</p>
+                <p className="text-elegant-blue font-playfair font-black text-2xl tracking-tight italic">{selectedQuery.name}</p>
               </div>
               <div className="grid grid-cols-2 gap-6">
                 <div className="p-4 bg-gold/[0.03] rounded-[20px] border border-gold/5">
                   <label className="text-[9px] font-black text-gold-dark uppercase tracking-[0.3em] block mb-2">Communication</label>
-                  <p className="text-luxuryText font-bold text-sm">{selectedQuery.phone}</p>
+                  <p className="text-southeast-red font-bold text-sm tracking-[0.05em]">{selectedQuery.phone}</p>
                 </div>
                 <div className="p-4 bg-gold/[0.03] rounded-[20px] border border-gold/5">
                   <label className="text-[9px] font-black text-gold-dark uppercase tracking-[0.3em] block mb-2">Service Aspirations</label>

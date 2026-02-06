@@ -68,6 +68,9 @@ module.exports = {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))',
 				},
+				'southeast-red': '#C21807',
+				'elegant-blue': '#1E3A8A',
+				'luxury-orange': '#D97706',
 			},
 			boxShadow: {
 				luxury: '0px 8px 30px rgba(0,0,0,0.08)',

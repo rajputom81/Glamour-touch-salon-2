@@ -423,9 +423,9 @@ const AdminAppointments = () => {
                         {appointment.name?.charAt(0)}
                       </div>
                       <div className="space-y-1">
-                        <div className="font-playfair font-black text-luxuryText text-xl tracking-tight leading-none italic">{appointment.name}</div>
-                        <div className="flex items-center gap-2 text-[11px] text-luxuryTextSecondary font-bold">
-                          <Phone size={12} className="text-gold-dark opacity-60" /> {appointment.phone}
+                        <div className="font-playfair font-black text-elegant-blue text-xl tracking-tight leading-none italic">{appointment.name}</div>
+                        <div className="flex items-center gap-2 text-[11px] text-southeast-red font-bold tracking-[0.05em]">
+                          <Phone size={12} className="text-southeast-red opacity-60" /> {appointment.phone}
                         </div>
                       </div>
                     </div>
@@ -605,7 +605,7 @@ const AdminAppointments = () => {
                     {selectedAppointment.name.charAt(0)}
                   </div>
                   <div>
-                    <h3 className="text-3xl font-playfair font-black text-luxuryText tracking-tight italic">{selectedAppointment.name}</h3>
+                    <h3 className="text-3xl font-playfair font-black text-elegant-blue tracking-tight italic">{selectedAppointment.name}</h3>
                     <span className={`inline-block mt-2 px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-[0.2em] border shadow-sm ${STATUS_CONFIG[selectedAppointment.status || 'pending'].color}`}>
                       {STATUS_CONFIG[selectedAppointment.status || 'pending'].label}
                     </span>
@@ -615,7 +615,7 @@ const AdminAppointments = () => {
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
                   <div className="p-6 bg-gold/[0.03] rounded-[24px] border border-gold/5 shadow-sm">
                     <label className="text-[9px] font-black text-gold-dark uppercase tracking-[0.3em] block mb-2">Communication</label>
-                    <p className="text-luxuryText font-bold text-sm tracking-tight">{selectedAppointment.phone}</p>
+                    <p className="text-southeast-red font-bold text-sm tracking-[0.05em]">{selectedAppointment.phone}</p>
                   </div>
                   <div className="p-6 bg-gold/[0.03] rounded-[24px] border border-gold/5 shadow-sm">
                     <label className="text-[9px] font-black text-gold-dark uppercase tracking-[0.3em] block mb-2">Reservation Date</label>
