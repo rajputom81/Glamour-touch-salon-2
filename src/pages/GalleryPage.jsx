@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
-import image1 from '@/image/1.jpg';
-import image2 from '@/image/2.jpg';
-import image3 from '@/image/3.jpg';
+import image1 from '@/image/1.avif';
+import image2 from '@/image/2.avif';
+import image3 from '@/image/3.avif';
 import image4 from '@/image/4.avif';
-import image5 from '@/image/5.jpg';
+import image5 from '@/image/5.avif';
 import image6 from '@/image/6.avif';
 
 const GalleryPage = () => {
