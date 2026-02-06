@@ -14,7 +14,7 @@ const ReviewForm = () => {
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const services = ['Haircut', 'Hair Spa', 'Facial', 'Salon Appointment'];
+    const services = ['Hair Cut', 'Hair Care', 'Blowout / Styling', 'Hair Color', 'Highlights / Balayage', 'Texture / Protein Treatment'];
 
     const handleSubmit = async (e) => {
         e.preventDefault();
